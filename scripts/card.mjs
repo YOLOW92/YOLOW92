@@ -2,6 +2,7 @@
 // How it works and the measurement conditions go into the SVG description (and the hero's note line). Standard library only; chapters cycle with CSS keyframes.
 // Two layouts share the same diagrams: `card` (380 wide, for the crate grid) and `hero` (800 wide).
 
+// Default seconds per chapter; each spec may set its own `seconds` so the cards do not flip in step.
 const SECONDS = 7;
 
 export function palette(theme) {
@@ -35,8 +36,8 @@ const LAYOUTS = {
   hero: { W: 800, H: 272 },
 };
 
-function css(c, n, hero) {
-  const total = n * SECONDS;
+function css(c, n, hero, sec) {
+  const total = +(n * sec).toFixed(2);
   let s = `.bg{fill:${c.bg};stroke:${c.line}}text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:${c.text}}`
     + `.name{font-size:19px;font-weight:700;letter-spacing:-.4px}.tag{font:600 9.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1.4px;fill:${c.accent}}`
     + `.chip{font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.6px;fill:${c.accent}}.cite{font-size:11px;fill:${c.muted}}`
@@ -68,7 +69,7 @@ function css(c, n, hero) {
   s += `@keyframes meterGrow{0%,${pct(0.9)}%{transform:scaleX(0)}${pct(2)}%,100%{transform:scaleX(1)}}@keyframes vmeterGrow{0%,${pct(0.9)}%{transform:scaleY(0)}${pct(2)}%,100%{transform:scaleY(1)}}`
     + `@keyframes traceDraw{0%,${pct(0.6)}%{stroke-dashoffset:1}${pct(2.6)}%,100%{stroke-dashoffset:0}}`;
   for (let i = 0; i < n; i++) {
-    const delay = i * SECONDS;
+    const delay = +(i * sec).toFixed(2);
     for (let d = 0; d < 6; d++) s += `.scene${i} .d${d}{animation:st${d} ${total}s ${delay}s infinite both}`;
     s += `.scene${i} .meter{animation:meterGrow ${total}s ${delay}s infinite both}.scene${i} .vmeter{animation:vmeterGrow ${total}s ${delay}s infinite both}.scene${i} .trace{animation:traceDraw ${total}s ${delay}s infinite both}`;
   }
@@ -103,7 +104,7 @@ export function renderCard(spec, theme, diagrams, layout = 'card') {
   let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">`
     + `<title>${esc(`${spec.name} — ${spec.tag}`)}</title><desc>${esc(desc)}</desc>`
     + `<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="${c.blue}"/></marker></defs>`
-    + `<style>${css(c, n, hero)}</style><rect class="bg" x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${hero ? 14 : 12}"/>`;
+    + `<style>${css(c, n, hero, spec.seconds || SECONDS)}</style><rect class="bg" x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="${hero ? 14 : 12}"/>`;
   out += hero
     ? t(27, 38, spec.name, 'name') + t(W - 27, 35, spec.tag, 'tag', 'end') + line(26, 54, W - 26, 54)
     : t(18, 31, spec.name, 'name') + t(W - 18, 29, spec.tag, 'tag', 'end') + line(18, 44, W - 18, 44);
