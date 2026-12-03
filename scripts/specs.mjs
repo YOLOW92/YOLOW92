@@ -5,7 +5,7 @@
 const r = (a, b) => a / b;
 
 export const pagesift = {
-  slug: 'pagesift', name: 'PageSift', tag: 'FROM BYTES TO EVIDENCE', takeLabel: 'HOW IT WORKS',
+  slug: 'pagesift', name: 'PageSift', tag: 'FROM BYTES TO EVIDENCE',
   stat: 'pagesift 1.8.0', statNote: 'native Rust · crawl → extract → context → verify',
   chapters: [
     {

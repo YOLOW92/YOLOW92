@@ -1,5 +1,5 @@
-// Chapter cards: each chapter shows one mechanism, its headline result, a small animated diagram,
-// how it works, and the measurement conditions. Standard library only; chapters cycle with CSS keyframes.
+// Chapter cards: each chapter shows one mechanism, its headline result and a small animated diagram.
+// How it works and the measurement conditions go into the SVG description (and the hero's note line). Standard library only; chapters cycle with CSS keyframes.
 // Two layouts share the same diagrams: `card` (380 wide, for the crate grid) and `hero` (800 wide).
 
 const SECONDS = 7;
@@ -31,8 +31,8 @@ export function kit(c) {
 }
 
 const LAYOUTS = {
-  card: { W: 380, H: 414 },
-  hero: { W: 800, H: 340 },
+  card: { W: 380, H: 336 },
+  hero: { W: 800, H: 272 },
 };
 
 function css(c, n, hero) {
@@ -98,7 +98,6 @@ export function renderCard(spec, theme, diagrams, layout = 'card') {
   const { W, H } = LAYOUTS[layout];
   const c = palette(theme), k = kit(c), { t, rect, line } = k;
   const n = spec.chapters.length;
-  const takeLabel = spec.takeLabel || 'HOW IT WORKS';
   const label = `${spec.name}: ${spec.chapters.map((ch) => `${ch.title} (${ch.result})`).join('; ')}`;
   const desc = spec.chapters.map((ch) => `${ch.title}: ${ch.result}. ${ch.take} ${ch.note}`).join(' ');
   let out = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">`
@@ -119,30 +118,27 @@ export function renderCard(spec, theme, diagrams, layout = 'card') {
       out += rect(27, 68, chipW, 19, c.chip, 'none', 4) + t(27 + chipW / 2, 81.5, ch.chip, 'chip', 'middle') + t(35 + chipW, 81.5, ch.source, 'cite')
         + t(27, 116, ch.title, 'heading')
         + rect(27, 128, 366, 32, c.panel, c.line, 6) + resultText(39, 149.5, 342, ch.result, 15.5, 'start')
-        + t(27, 184, takeLabel, 'takelabel');
-      wrap(ch.take, 54, 3, 'take').forEach((ln, j) => { out += t(27, 203 + j * 18, ln, 'take'); });
-      wrap(ch.note, 62, 2, 'note').forEach((ln, j) => { out += t(27, 263 + j * 15, ln, 'note'); });
+;
+      wrap(ch.note, 62, 2, 'note').forEach((ln, j) => { out += t(27, 190 + j * 16, ln, 'note'); });
       out += `<g transform="translate(401 -75) scale(1.05)">${draw(k, ch.data || {})}</g>`
-        + t(W - 27, 318, counter, 'small', 'end');
-      for (let j = 0; j < n; j++) out += rect(W - 27 - 52 - (n - j) * 24 + 4, 313, 20, 4, j === i ? c.accent : c.line, 'none', 2);
+        + t(W - 27, 258, counter, 'small', 'end');
+      for (let j = 0; j < n; j++) out += rect(W - 27 - 52 - (n - j) * 24 + 4, 253, 20, 4, j === i ? c.accent : c.line, 'none', 2);
     } else {
       const chipW = 8 + ch.chip.length * 6.6;
       out += rect(18, 55, chipW, 17, c.chip, 'none', 4) + t(18 + chipW / 2, 67.5, ch.chip, 'chip', 'middle') + t(24 + chipW, 67.5, ch.source, 'cite')
         + t(18, 95, ch.title, 'heading')
         + rect(18, 105, W - 36, 27, c.panel, c.line, 5) + resultText(W / 2, 123, W - 48, ch.result, 12.5, 'middle')
         + `<g>${draw(k, ch.data || {})}</g>`
-        + t(18, 302, takeLabel, 'takelabel');
-      wrap(ch.take, 60, 3, 'take').forEach((ln, j) => { out += t(18, 317 + j * 14, ln, 'take'); });
-      wrap(ch.note, 68, 2, 'note').forEach((ln, j) => { out += t(18, 363 + j * 12.5, ln, 'note'); });
+;
       out += t(W - 24 - n * 15, 302, counter, 'small', 'end');
       for (let j = 0; j < n; j++) out += rect(W - 18 - (n - j) * 15 + 3, 297, 12, 3, j === i ? c.accent : c.line, 'none', 1.5);
     }
     out += '</g>';
   });
   if (hero) {
-    out += line(26, 296, W - 26, 296) + t(27, 318, spec.stat, 'stat') + t(27 + spec.stat.length * 7.7 + 8, 318, spec.statNote, 'statmuted');
+    out += line(26, 236, W - 26, 236) + t(27, 258, spec.stat, 'stat') + t(27 + spec.stat.length * 7.7 + 8, 258, spec.statNote, 'statmuted');
   } else {
-    out += line(18, 386, W - 18, 386) + t(18, 404, spec.stat, 'stat') + t(18 + spec.stat.length * 6.7 + 6, 404, spec.statNote, 'statmuted');
+    out += line(18, 310, W - 18, 310) + t(18, 327, spec.stat, 'stat') + t(18 + spec.stat.length * 6.7 + 6, 327, spec.statNote, 'statmuted');
   }
   return out + '</svg>\n';
 }

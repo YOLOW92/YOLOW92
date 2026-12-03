@@ -2,29 +2,26 @@
 
 **From bytes to evidence.** I build native Rust systems for web and document intelligence, with statistical decision-making and hardware-aware execution.
 
-[Website](https://aiseek.dev) · [LinkedIn](https://www.linkedin.com/in/yolow92) · [X](https://x.com/Ai__Seek)
+[Website](https://aiseek.dev) · [LinkedIn](https://www.linkedin.com/in/yolow92) · [X](https://x.com/Ai__Seek) · [Try PageSift](#try-it--parse-a-page-from-this-profile)
 
 ## PageSift
 
-<a href="https://crates.io/crates/pagesift"><img src="https://img.shields.io/crates/d/pagesift?style=flat-square&label=downloads&color=bc4c00" alt="pagesift downloads"></a> <a href="https://crates.io/crates/pagesift"><img src="https://img.shields.io/crates/v/pagesift?style=flat-square&label=crates.io&color=0969da" alt="pagesift on crates.io"></a> <a href="https://github.com/YOLOW92/pagesift"><img src="https://img.shields.io/github/stars/YOLOW92/pagesift?style=flat-square&color=1a7f37" alt="pagesift stars"></a>
+<a href="https://crates.io/crates/pagesift"><img src="https://img.shields.io/crates/d/pagesift?style=flat-square&label=downloads&color=bc4c00" alt="pagesift downloads"></a> <a href="https://github.com/YOLOW92/pagesift"><img src="https://img.shields.io/github/stars/YOLOW92/pagesift?style=flat-square&color=1a7f37" alt="pagesift stars"></a>
 
-[Source](https://github.com/YOLOW92/pagesift) · Local-first crawling, native parsing, versioned context and claim checking. CLI, HTTP, MCP, Python and Node.js; HTML, PDF, Office and source code.
+[Source](https://github.com/YOLOW92/pagesift) · Local-first crawling, native parsing, versioned context and claim checking. CLI, HTTP, MCP, Python and Node.js.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pagesift-dark.svg">
-  <img src="assets/pagesift-light.svg" alt="PageSift: Six crates of my own, one engine (HTML · PDF · Office · code → Markdown + evidence); Rank pages by facet, not word count (AUC 0.789 → 0.864 on held-out sites); Pin workers to NUMA nodes, not cores (+8.63% vs global pool · per-core −33.9%); A NUMA-sharded small-object cache (RSS 188 → ~75 MB · 1,087 → 1,253 pages/s); Context: rebuild only what changed (edits 4.37× faster · 710 of 720 assets reused); Resolve: count sources, not mirrors (mirror false support 1.00 → 0.00 · live re-check 4.47×); Learn which URL patterns are traps (coverage 0.736 vs 0.529 · waste 0.120 vs 0.392); Calibrate, and publish the misses (quality score Brier 0.0364 vs 0.0468 baseline)" width="800">
+  <img src="assets/pagesift-light.svg" alt="PageSift: Six crates of my own, one engine (HTML · PDF · Office · code → Markdown + evidence); Rank pages by facet, not word count (AUC 0.789 → 0.864 on held-out sites); Pin workers to NUMA nodes, not cores (+8.63% vs global pool · per-core −33.9%); A NUMA-sharded small-object cache (RSS 188 → ~75 MB · 1,087 → 1,253 pages/s); Context: rebuild only what changed (edits 4.37× faster · 710 of 720 assets reused); Resolve: count sources, not mirrors (mirror false support 1.00 → 0.00 · live re-check 4.47×); Learn which URL patterns are traps (coverage 0.736 vs 0.529 · waste 0.120 vs 0.392); Calibrate, and publish the misses (quality score Brier 0.0364 vs 0.0468 baseline)" width="640">
 </picture>
 
 ## The crates underneath
 
-Each card cycles through mechanisms I designed, with the measured result and the conditions it was measured under.
-
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**[yolow64](https://github.com/YOLOW92/yolow64)** · Base64 with full validation · AVX-512 / AVX2 / NEON<br>
-<a href="https://crates.io/crates/yolow64"><img src="https://img.shields.io/crates/d/yolow64?style=flat-square&label=downloads&color=bc4c00" alt="yolow64 downloads"></a> <a href="https://crates.io/crates/yolow64"><img src="https://img.shields.io/crates/v/yolow64?style=flat-square&label=crates.io&color=0969da" alt="yolow64 on crates.io"></a>
+**[yolow64](https://github.com/YOLOW92/yolow64)** <a href="https://crates.io/crates/yolow64"><img src="https://img.shields.io/crates/d/yolow64?style=flat-square&label=downloads&color=bc4c00" alt="yolow64 downloads"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolow64-dark.svg">
@@ -32,10 +29,9 @@ Each card cycles through mechanisms I designed, with the measured result and the
 </picture>
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**[yolowzstd](https://github.com/YOLOW92/yolowzstd)** · Zstandard in Rust · multi-threaded encode and decode<br>
-<a href="https://crates.io/crates/yolowzstd"><img src="https://img.shields.io/crates/d/yolowzstd?style=flat-square&label=downloads&color=bc4c00" alt="yolowzstd downloads"></a> <a href="https://crates.io/crates/yolowzstd"><img src="https://img.shields.io/crates/v/yolowzstd?style=flat-square&label=crates.io&color=0969da" alt="yolowzstd on crates.io"></a>
+**[yolowzstd](https://github.com/YOLOW92/yolowzstd)** <a href="https://crates.io/crates/yolowzstd"><img src="https://img.shields.io/crates/d/yolowzstd?style=flat-square&label=downloads&color=bc4c00" alt="yolowzstd downloads"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolowzstd-dark.svg">
@@ -43,12 +39,9 @@ Each card cycles through mechanisms I designed, with the measured result and the
 </picture>
 
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**[yolowhtml](https://github.com/YOLOW92/yolowhtml)** · HTML5 parsing · HTML → Markdown · main-content extraction<br>
-<a href="https://crates.io/crates/yolowhtml"><img src="https://img.shields.io/crates/d/yolowhtml?style=flat-square&label=downloads&color=bc4c00" alt="yolowhtml downloads"></a> <a href="https://crates.io/crates/yolowhtml"><img src="https://img.shields.io/crates/v/yolowhtml?style=flat-square&label=crates.io&color=0969da" alt="yolowhtml on crates.io"></a>
+**[yolowhtml](https://github.com/YOLOW92/yolowhtml)** <a href="https://crates.io/crates/yolowhtml"><img src="https://img.shields.io/crates/d/yolowhtml?style=flat-square&label=downloads&color=bc4c00" alt="yolowhtml downloads"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolowhtml-dark.svg">
@@ -56,10 +49,11 @@ Each card cycles through mechanisms I designed, with the measured result and the
 </picture>
 
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td width="33%" valign="top">
 
-**[yolowpdf](https://github.com/YOLOW92/yolowpdf)** · PDF → Markdown · native geometry · OCR on CPU or GPU<br>
-<a href="https://crates.io/crates/yolowpdf"><img src="https://img.shields.io/crates/d/yolowpdf?style=flat-square&label=downloads&color=bc4c00" alt="yolowpdf downloads"></a> <a href="https://crates.io/crates/yolowpdf"><img src="https://img.shields.io/crates/v/yolowpdf?style=flat-square&label=crates.io&color=0969da" alt="yolowpdf on crates.io"></a>
+**[yolowpdf](https://github.com/YOLOW92/yolowpdf)** <a href="https://crates.io/crates/yolowpdf"><img src="https://img.shields.io/crates/d/yolowpdf?style=flat-square&label=downloads&color=bc4c00" alt="yolowpdf downloads"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolowpdf-dark.svg">
@@ -67,12 +61,9 @@ Each card cycles through mechanisms I designed, with the measured result and the
 </picture>
 
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**[yolowsyntax](https://github.com/YOLOW92/yolowsyntax)** · tree-sitter runtime in Rust · 41 grammars · lossless outlines<br>
-<a href="https://crates.io/crates/yolowsyntax"><img src="https://img.shields.io/crates/d/yolowsyntax?style=flat-square&label=downloads&color=bc4c00" alt="yolowsyntax downloads"></a> <a href="https://crates.io/crates/yolowsyntax"><img src="https://img.shields.io/crates/v/yolowsyntax?style=flat-square&label=crates.io&color=0969da" alt="yolowsyntax on crates.io"></a>
+**[yolowsyntax](https://github.com/YOLOW92/yolowsyntax)** <a href="https://crates.io/crates/yolowsyntax"><img src="https://img.shields.io/crates/d/yolowsyntax?style=flat-square&label=downloads&color=bc4c00" alt="yolowsyntax downloads"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolowsyntax-dark.svg">
@@ -80,10 +71,9 @@ Each card cycles through mechanisms I designed, with the measured result and the
 </picture>
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-**[yolowdoc](https://github.com/YOLOW92/yolowdoc)** · Office, ODF, EPUB, mail, SQLite → Markdown · no C dependencies<br>
-<a href="https://crates.io/crates/yolowdoc"><img src="https://img.shields.io/crates/d/yolowdoc?style=flat-square&label=downloads&color=bc4c00" alt="yolowdoc downloads"></a> <a href="https://crates.io/crates/yolowdoc"><img src="https://img.shields.io/crates/v/yolowdoc?style=flat-square&label=crates.io&color=0969da" alt="yolowdoc on crates.io"></a>
+**[yolowdoc](https://github.com/YOLOW92/yolowdoc)** <a href="https://crates.io/crates/yolowdoc"><img src="https://img.shields.io/crates/d/yolowdoc?style=flat-square&label=downloads&color=bc4c00" alt="yolowdoc downloads"></a>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolowdoc-dark.svg">
@@ -93,6 +83,14 @@ Each card cycles through mechanisms I designed, with the measured result and the
 </td>
 </tr>
 </table>
+
+## Try it — parse a page from this profile
+
+[**Open an issue with a URL →**](https://github.com/YOLOW92/YOLOW92/issues/new?template=try-pagesift.yml)
+A GitHub Action runs **pagesift** on it and replies with the Markdown, usually within a minute.
+
+Public `http(s)` pages only (private and loopback addresses are refused by pagesift's SSRF guard),
+`robots.txt` is respected, three tries per account per day, and the reply shows the first 6,000 characters.
 
 ## Elsewhere
 
@@ -106,4 +104,4 @@ Based in Tokyo. Open to full-time roles in Japan or remote work worldwide.
 
 東京在住です。日本での正社員、またはリモートの開発ポジションを探しています。
 
-<sub>Numbers are self-reported measurements from the linked repositories; each card states the conditions. Cards are generated with <code>bun scripts/render_svgs.mjs</code> (or Node.js) from <code>scripts/specs.mjs</code>; no runtime JavaScript. Reduced-motion users see the first chapter of each card.</sub>
+<sub>Numbers are self-reported measurements from the linked repositories, where the conditions are stated; each card's SVG description repeats them. Cards are generated with <code>bun scripts/render_svgs.mjs</code> from <code>scripts/specs.mjs</code>. Reduced-motion users see the first chapter.</sub>
