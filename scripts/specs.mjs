@@ -5,7 +5,7 @@
 const r = (a, b) => a / b;
 
 export const pagesift = {
-  slug: 'pagesift', seconds: 7.5, name: 'PageSift', tag: 'FROM BYTES TO EVIDENCE',
+  slug: 'pagesift', seconds: 4.6, offset: 0, name: 'PageSift', tag: 'FROM BYTES TO EVIDENCE',
   stat: 'pagesift 1.8.0', statNote: 'native Rust · crawl → extract → context → verify',
   chapters: [
     {
@@ -95,7 +95,7 @@ export const pagesift = {
 };
 
 export const yolow64 = {
-  slug: 'yolow64', seconds: 6.1, name: 'yolow64', tag: 'SIMD BASE64',
+  slug: 'yolow64', seconds: 3.4, offset: 2.0, name: 'yolow64', tag: 'SIMD BASE64',
   stat: '109.1 GB/s decode', statNote: '16 KiB · one Zen 5 core (VM)',
   chapters: [
     {
@@ -174,7 +174,7 @@ export const yolow64 = {
 };
 
 export const yolowzstd = {
-  slug: 'yolowzstd', seconds: 8.3, name: 'yolowzstd', tag: 'ZSTANDARD IN RUST',
+  slug: 'yolowzstd', seconds: 5.2, offset: 2.0, name: 'yolowzstd', tag: 'ZSTANDARD IN RUST',
   stat: '7.74× C libzstd', statNote: '64 B frames · decode',
   chapters: [
     {
@@ -223,7 +223,7 @@ export const yolowzstd = {
 };
 
 export const yolowhtml = {
-  slug: 'yolowhtml', seconds: 6.9, name: 'yolowhtml', tag: 'HTML → CLEAN TEXT',
+  slug: 'yolowhtml', seconds: 3.9, offset: 1.9, name: 'yolowhtml', tag: 'HTML → CLEAN TEXT',
   stat: '0.19 ms/page', statNote: 'HTML → Markdown · one core',
   chapters: [
     {
@@ -292,7 +292,7 @@ export const yolowhtml = {
 };
 
 export const yolowpdf = {
-  slug: 'yolowpdf', seconds: 7.7, name: 'yolowpdf', tag: 'PDF → MARKDOWN',
+  slug: 'yolowpdf', seconds: 4.3, offset: 1.7, name: 'yolowpdf', tag: 'PDF → MARKDOWN',
   stat: '2,636.6 pages/s', statNote: 'born-digital · exploratory run',
   chapters: [
     {
@@ -367,7 +367,7 @@ export const yolowpdf = {
 };
 
 export const yolowsyntax = {
-  slug: 'yolowsyntax', seconds: 8.9, name: 'yolowsyntax', tag: 'TREE-SITTER RUNTIME',
+  slug: 'yolowsyntax', seconds: 5.4, offset: 1.6, name: 'yolowsyntax', tag: 'TREE-SITTER RUNTIME',
   stat: '2.73–5.25× C tree-sitter', statNote: '8 languages · 64 KiB',
   chapters: [
     {
@@ -424,7 +424,7 @@ export const yolowsyntax = {
 };
 
 export const yolowdoc = {
-  slug: 'yolowdoc', seconds: 7.3, name: 'yolowdoc', tag: 'OFFICE → MARKDOWN · NO C',
+  slug: 'yolowdoc', seconds: 3.7, offset: 2.9, name: 'yolowdoc', tag: 'OFFICE → MARKDOWN · NO C',
   stat: '2.1–9.3× vs 0.1.1', statNote: '16 workloads · one core',
   chapters: [
     {
