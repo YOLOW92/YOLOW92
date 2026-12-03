@@ -1,4 +1,4 @@
-// Compact diagrams for the yolow chapter cards. Drawing area: x 18–362, y 140–285.
+// Compact diagrams for the chapter cards. Drawing area: x 18–362, y 140–285 (the hero card scales it).
 // Each function takes the theme kit and the chapter's data and returns SVG markup.
 
 export const diagrams = {
@@ -339,4 +339,111 @@ export const diagrams = {
     p += t(82, 284, 'text space', 'small', 'middle') + t(295, 284, 'page space', 'small', 'middle');
     return p;
   },
+
+  // Several series across versions, with a dashed reference line (e.g. the C implementation = 1×).
+  ladder({ c, t, line, trace, dot, step }, d) {
+    const x0 = 60, x1 = 296, y0 = 270, y1 = 160, n = d.xs.length;
+    const X = (i) => x0 + ((x1 - x0) * i) / (n - 1), Y = (v) => y0 - ((y0 - y1) * v) / d.max;
+    let p = t(18, 150, d.caption, 'small') + line(x0, y0, x1 + 8, y0) + line(x0, y1 - 6, x0, y0);
+    for (let v = 0; v <= d.max; v += d.tick || 1) p += t(x0 - 6, Y(v) + 3.5, `${v}×`, 'small', 'end');
+    d.xs.forEach((x, i) => { p += t(X(i), y0 + 14, x, 'small', 'middle'); });
+    p += line(x0, Y(d.base), x1 + 8, Y(d.base), c.accent, 'stroke-dasharray="4 3"') + t(x1 + 12, Y(d.base) + 4, d.baseLabel, 'hot');
+    d.series.forEach(([label, vals, hot]) => {
+      const pts = vals.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');
+      p += hot ? trace(pts, c.green, 2.4) : `<g opacity=".55">${trace(pts, c.blue, 1.3)}</g>`;
+      if (hot) p += step(dot(X(n - 1), Y(vals[n - 1]), 3.5, c.green) + t(X(n - 1) + 8, Y(vals[n - 1]) + 4, label, 'stat'), 3);
+    });
+    (d.notes || []).forEach(([v, txt]) => { p += step(t(x1 + 12, Y(v) + 4, txt, 'small'), 4); });
+    return p;
+  },
+
+  // Before/after columns per group; each group is scaled to its own larger value.
+  cols({ c, t, rect, vmeter, step }, d) {
+    const G = d.groups.length, gw = 344 / G, bw = Math.min(36, gw * 0.3), base = 258, hmax = 84;
+    let p = t(18, 150, d.caption, 'small');
+    if (d.legend) {
+      const w1 = d.legend[1].length * 5.4, x1 = 362 - w1 - 13, x0 = x1 - 12 - d.legend[0].length * 5.4 - 13;
+      p += rect(x0, 142, 9, 9, c.muted, 'none', 2) + t(x0 + 13, 150, d.legend[0], 'small') + rect(x1, 142, 9, 9, c.green, 'none', 2) + t(x1 + 13, 150, d.legend[1], 'small');
+    }
+    d.groups.forEach(([label, before, after, bText, aText], g) => {
+      const cx = 18 + gw * g + gw / 2, m = Math.max(before, after);
+      const hb = (before / m) * hmax, ha = (after / m) * hmax;
+      const xb = cx - bw - 4, xa = cx + 4;
+      p += vmeter(xb, base - hb, bw, hb, c.muted) + vmeter(xa, base - ha, bw, ha, c.green)
+        + step(t(xb + bw / 2, base - hb - 5, bText, 'small', 'middle'), 2) + step(t(xa + bw / 2, base - ha - 5, aText, 'stat', 'middle'), 3)
+        + t(cx, base + 16, label, 'small', 'middle');
+    });
+    return p;
+  },
+
+  // A grid of cells drawn as dashed rows; a few cells are highlighted.
+  cells({ c, t, rect, line, step, pulse }, d) {
+    const s = d.size || 6, g = d.gap || 1, cols = d.cols, rows = Math.ceil(d.total / cols);
+    const w = cols * (s + g) - g, x0 = 190 - w / 2, y0 = d.top || 160;
+    let p = t(18, 150, d.caption, 'small');
+    const base = d.hotColor === 'green' ? c.green : c.blue;
+    for (let r = 0; r < rows; r++) {
+      const inRow = Math.min(cols, d.total - r * cols), y = y0 + r * (s + g) + s / 2;
+      p += step(`<path d="M${x0} ${y}h${inRow * (s + g) - g}" stroke="${base}" stroke-width="${s}" stroke-dasharray="${s} ${g}" opacity=".45"/>`, Math.min(3, Math.floor((r * 4) / rows)));
+    }
+    const hot = [];
+    for (let i = 0; i < (d.hot || 0); i++) hot.push((i * Math.floor(d.total / d.hot) + ((i * 37) % 23)) % d.total);
+    p += pulse(hot.map((idx) => rect(x0 + (idx % cols) * (s + g), y0 + Math.floor(idx / cols) * (s + g), s, s, c.accent, 'none', 1)).join(''));
+    if (d.result) p += step(t(190, y0 + rows * (s + g) + 16, d.result, 'hot', 'middle'), 4);
+    return p;
+  },
+
+  // Intervals on a shared axis, with a reference line.
+  band({ c, t, rect, line, dot, step }, d) {
+    const [a, b] = d.range, X = (v) => 110 + ((v - a) / (b - a)) * 240;
+    let p = t(18, 150, d.caption, 'small');
+    d.rows.forEach(([label, lo, hi, mid, text], i) => {
+      const y = 170 + i * 42;
+      p += t(18, y + 11, label, 'mono') + rect(110, y, 240, 14, c.panel, c.line, 3)
+        + step(rect(X(lo), y, X(hi) - X(lo), 14, c.soft, c.accent, 3) + (mid !== null ? dot(X(mid), y + 7, 3.5) : ''), i + 1)
+        + step(t(X(lo), y + 28, text, 'small'), i + 2);
+    });
+    const yb = 170 + d.rows.length * 42 - 6;
+    d.rows.forEach((_, i) => { const y = 170 + i * 42; p += line(X(d.ref), y - 4, X(d.ref), y + 18, c.blue, 'stroke-dasharray="3 3"'); });
+    p += t(X(d.ref), yb + 12, d.refLabel, 'small', 'middle');
+    (d.ticks || []).forEach((v) => { p += t(X(v), yb + 12, `${v}×`, 'small', 'middle'); });
+    return p;
+  },
+
+  // A mod-64 dial: hop by 3 from the output offset r until the next 64-byte boundary.
+  dial({ c, t, line, dot, step, trace }, d) {
+    const cx = 92, cy = 222, R = 56;
+    const P = (pos, rr = R) => { const a = (-90 + (pos * 360) / 64) * (Math.PI / 180); return [cx + rr * Math.cos(a), cy + rr * Math.sin(a)]; };
+    let p = t(18, 150, d.caption, 'small');
+    for (let i = 0; i < 64; i++) {
+      const [x1, y1] = P(i, R), [x2, y2] = P(i, i % 8 ? R - 4 : R - 9);
+      p += line(x1.toFixed(1), y1.toFixed(1), x2.toFixed(1), y2.toFixed(1), i % 8 ? c.line : c.muted);
+    }
+    p += t(cx, cy - R - 6, '0', 'small', 'middle');
+    let pos = d.r;
+    const [sx, sy] = P(pos, R + 1);
+    p += dot(sx, sy, 4.5, c.accent) + t(sx - 8, sy + 2, `r = ${d.r}`, 'hot', 'end');
+    for (let s = 0; s < d.q; s++) {
+      const [ax, ay] = P(pos, R - 14), [bx, by] = P(pos + 3, R - 14);
+      p += step(`<path d="M${ax.toFixed(1)} ${ay.toFixed(1)}A${R - 14} ${R - 14} 0 0 1 ${bx.toFixed(1)} ${by.toFixed(1)}" fill="none" stroke="${c.blue}" stroke-width="2" marker-end="url(#arrow)"/>`, s + 1);
+      pos += 3;
+    }
+    const [ex, ey] = P(0, R + 1);
+    p += step(dot(ex, ey, 4.5, c.green), d.q + 1);
+    d.lines.forEach(([txt, cls], i) => { p += step(t(178, 176 + i * 21, txt, cls || 'mono'), Math.min(5, i)); });
+    return p;
+  },
+
+  // Two store lanes across a 4 KiB page boundary: masked/overlapping vs contiguous zero-mask stores.
+  lanes({ c, t, rect, line, step, pulse }, d) {
+    const bx = 236;
+    let p = t(18, 150, d.caption, 'small') + line(bx, 156, bx, 262, c.muted, 'stroke-dasharray="4 3"') + t(bx, 276, '4 KiB page boundary', 'small', 'middle');
+    p += t(18, 174, d.top, 'small');
+    for (let i = 0; i < 4; i++) p += step(rect(24 + i * 50, 180, 46, 18, c.panel, c.line, 3), 0);
+    p += step(pulse(rect(214, 180, 46, 18, c.red, 'none', 3)) + t(362, 174, d.stall, 'bad', 'end'), 1);
+    p += t(18, 228, d.bottom, 'small');
+    for (let i = 0; i < 7; i++) p += step(rect(24 + i * 48, 234, 46, 18, c.soft, c.green, 3), 2 + Math.floor(i / 3));
+    return p;
+  },
 };
+

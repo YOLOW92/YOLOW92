@@ -2,22 +2,22 @@
 
 **From bytes to evidence.** I build native Rust systems for web and document intelligence, with statistical decision-making and hardware-aware execution.
 
-[Website](https://aiseek.dev) · [LinkedIn](https://www.linkedin.com/in/yolow92) · [X](https://x.com/Ai__Seek) · [Try PageSift](#try-it--parse-a-page-from-this-profile)
+[Website](https://aiseek.dev) · [LinkedIn](https://www.linkedin.com/in/yolow92) · [X](https://x.com/Ai__Seek)
 
-## PageSift — the engine
+## PageSift
 
 <a href="https://crates.io/crates/pagesift"><img src="https://img.shields.io/crates/d/pagesift?style=flat-square&label=downloads&color=bc4c00" alt="pagesift downloads"></a> <a href="https://crates.io/crates/pagesift"><img src="https://img.shields.io/crates/v/pagesift?style=flat-square&label=crates.io&color=0969da" alt="pagesift on crates.io"></a> <a href="https://github.com/YOLOW92/pagesift"><img src="https://img.shields.io/github/stars/YOLOW92/pagesift?style=flat-square&color=1a7f37" alt="pagesift stars"></a>
 
-[Source](https://github.com/YOLOW92/pagesift) · Local-first web capture, native parsing, provenance-tracked graphs, context compilation and claim resolution. CLI, HTTP, MCP, Python and Node.js; HTML, PDF, Office and 373 code languages.
+[Source](https://github.com/YOLOW92/pagesift) · Local-first crawling, native parsing, versioned context and claim checking. CLI, HTTP, MCP, Python and Node.js; HTML, PDF, Office and source code.
 
-<picture>
+<a href="https://github.com/YOLOW92/pagesift"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pagesift-dark.svg">
-  <img src="assets/pagesift-light.svg" alt="PageSift: One stack, six primitives; Learn which route works; Detect drift, not noise; Find the concurrency sweet spot; Fit execution to the machine" width="800">
-</picture>
+  <img src="assets/pagesift-light.svg" alt="PageSift: Six crates of my own, one engine (HTML · PDF · Office · code → Markdown + evidence); Rank pages by facet, not word count (AUC 0.789 → 0.864 on held-out sites); Pin workers to NUMA nodes, not cores (+8.63% vs global pool · per-core −33.9%); A NUMA-sharded small-object cache (RSS 188 → ~75 MB · 1,087 → 1,253 pages/s); Context: rebuild only what changed (edits 4.37× faster · 710 of 720 assets reused); Resolve: count sources, not mirrors (mirror false support 1.00 → 0.00 · live re-check 4.47×); Learn which URL patterns are traps (coverage 0.736 vs 0.529 · waste 0.120 vs 0.392); Calibrate, and publish the misses (quality score Brier 0.0364 vs 0.0468 baseline)" width="800">
+</picture></a>
 
-## The yolow stack — papers, statistics and my own takes
+## The crates underneath
 
-Each card cycles through eight chapters: the paper or spec it starts from, the formula, an animated example, and **my take** — what I read differently or changed in the implementation.
+Each card cycles through mechanisms I designed, with the measured result and the conditions it was measured under.
 
 <table>
 <tr>
@@ -28,18 +28,18 @@ Each card cycles through eight chapters: the paper or spec it starts from, the f
 
 <a href="https://github.com/YOLOW92/yolow64"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolow64-dark.svg">
-  <img src="assets/yolow64-light.svg" alt="yolow64: one multishift, eight sextets; whitespace in two instructions; where a branch becomes a coin flip; validate with one and-not; one sign bit catches every bad byte; stream when 7N/3 outgrows the LLC; proving a shortcut cannot exist; speedups as intervals" width="100%">
+  <img src="assets/yolow64-light.svg" alt="yolow64: Base64 at cache speed (109.1 GB/s decode · 147.0 GB/s encode); Zen 5: stop paying for masked stores (768 B decode 29.5 → 74.7 GB/s (+153%)); Stream once 7N/3 outgrows the LLC (16 MiB encode 7.36 → 13.0 GB/s (1.77×)); Align any output with a mod-64 inverse (decode_streaming 11.9 → 17.6–19.3 GB/s); Straight-line kernels for short inputs (short encode latency −17.6% to −33.2%); AVX2 decode in four shuffles (bulk decode +5.3% to +8.5% → 21.7 GB/s); A shortcut that cannot exist (self-validating two-shuffle table: UNSAT); Compare against full checking (Turbo-Base64 default checks ~25% → use FULLCHECK=1)" width="100%">
 </picture></a>
 
 </td>
 <td width="50%" valign="top">
 
-**[yolowzstd](https://github.com/YOLOW92/yolowzstd)** · Safe-Rust Zstandard · zero runtime dependencies<br>
+**[yolowzstd](https://github.com/YOLOW92/yolowzstd)** · Zstandard in Rust · multi-threaded encode and decode<br>
 <a href="https://crates.io/crates/yolowzstd"><img src="https://img.shields.io/crates/d/yolowzstd?style=flat-square&label=downloads&color=bc4c00" alt="yolowzstd downloads"></a> <a href="https://crates.io/crates/yolowzstd"><img src="https://img.shields.io/crates/v/yolowzstd?style=flat-square&label=crates.io&color=0969da" alt="yolowzstd on crates.io"></a>
 
 <a href="https://github.com/YOLOW92/yolowzstd"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolowzstd-dark.svg">
-  <img src="assets/yolowzstd-light.svg" alt="yolowzstd: two symbols per table lookup; limit code length, keep Kraft exact; quantize with the least KL loss; reuse the old tree when KL is small; an online price list in eighth-bit units; parse for bits; eight tag compares in one u64; skip faster as the evidence grows" width="100%">
+  <img src="assets/yolowzstd-light.svg" alt="yolowzstd: Tiny frames skip the machinery (64 B decode 18,355 MB/s = 7.74× C libzstd); Parallel decode with no zero-fill (L9 decode 6,779 MB/s = 5.69× C (1 thread)); Row hash with SWAR tag compares (L9 encode 2.37× my old hash chain); Two symbols per lookup, when it pays (pair table only if P(L₀ + L₁ ≤ 12) ≥ 42%); An optimal parser in ⅛-bit prices (L19 ratio 3.46 → 3.56 (C libzstd 4.01))" width="100%">
 </picture></a>
 
 </td>
@@ -47,230 +47,63 @@ Each card cycles through eight chapters: the paper or spec it starts from, the f
 <tr>
 <td width="50%" valign="top">
 
-**[yolowhtml](https://github.com/YOLOW92/yolowhtml)** · HTML5 parsing · HTML→Markdown · main-content extraction<br>
+**[yolowhtml](https://github.com/YOLOW92/yolowhtml)** · HTML5 parsing · HTML → Markdown · main-content extraction<br>
 <a href="https://crates.io/crates/yolowhtml"><img src="https://img.shields.io/crates/d/yolowhtml?style=flat-square&label=downloads&color=bc4c00" alt="yolowhtml downloads"></a> <a href="https://crates.io/crates/yolowhtml"><img src="https://img.shields.io/crates/v/yolowhtml?style=flat-square&label=crates.io&color=0969da" alt="yolowhtml on crates.io"></a>
 
 <a href="https://github.com/YOLOW92/yolowhtml"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolowhtml-dark.svg">
-  <img src="assets/yolowhtml-light.svg" alt="yolowhtml: a cascade; composite text density; maximum subsequence of prose; character-class entropy; oblivious trees; F1-optimal cut; DOM-LCA Viterbi; gains with p-values" width="100%">
+  <img src="assets/yolowhtml-light.svg" alt="yolowhtml: Publication dates in one pass (F1 0.945 at 0.31 ms/page · 13× htmldate); Escape only what would format (structure F1 1.000 · 0.19 ms · 10.3× Turndown); A two-stage block model (WebMainBench F1 0.8530 → 0.8677 → 0.8795); Narrow only when it is safe (narrowing helps above 0.5× of the reference); Bound &lt;noscript&gt; before re-parsing (410 KB app shell: 1.14 → 0.48 ms/page); Subtrees as pre-order intervals (perf gate: blog −19%, wiki −31%); Token counts without a tokenizer (80% of pages within 0.79–1.29× of o200k)" width="100%">
 </picture></a>
 
 </td>
 <td width="50%" valign="top">
 
-**[yolowpdf](https://github.com/YOLOW92/yolowpdf)** · Native PDF geometry · 2-D math · optional pure-Rust OCR<br>
+**[yolowpdf](https://github.com/YOLOW92/yolowpdf)** · PDF → Markdown · native geometry · OCR on CPU or GPU<br>
 <a href="https://crates.io/crates/yolowpdf"><img src="https://img.shields.io/crates/d/yolowpdf?style=flat-square&label=downloads&color=bc4c00" alt="yolowpdf downloads"></a> <a href="https://crates.io/crates/yolowpdf"><img src="https://img.shields.io/crates/v/yolowpdf?style=flat-square&label=crates.io&color=0969da" alt="yolowpdf on crates.io"></a>
 
 <a href="https://github.com/YOLOW92/yolowpdf"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/yolowpdf-dark.svg">
-  <img src="assets/yolowpdf-light.svg" alt="yolowpdf: recursive X-Y cut; text/math HMM; fractions from geometry; text rendering matrix; running headers; Wilson re-check; extreme-value timeout; queueing-theory GPU batching" width="100%">
+  <img src="assets/yolowpdf-light.svg" alt="yolowpdf: Born-digital PDF at 2,636 pages/s (402× pymupdf4llm · score 0.695 vs 0.489); Rebuild math from 2-D geometry (arxiv_math 0.088 → 0.651); Keep the whole OCR batch on the GPU (2.94–3.77× faster · same weights, same scores); Smaller models, multi-token decode (892 → 109.6 MB · 2.40× faster · −58% memory); No formulas on plain text pages (false formula boxes 600 → 1 on 98 pages); Timeouts from extreme values (no leave-one-out false kill · margin ≥ 6.6×); Headers that count pages (folio − page index constant ⇒ running header); Re-route pages by Wilson bound (Wilson lower bound &gt; δ ⇒ OCR re-check)" width="100%">
+</picture></a>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**[yolowsyntax](https://github.com/YOLOW92/yolowsyntax)** · tree-sitter runtime in Rust · 41 grammars · lossless outlines<br>
+<a href="https://crates.io/crates/yolowsyntax"><img src="https://img.shields.io/crates/d/yolowsyntax?style=flat-square&label=downloads&color=bc4c00" alt="yolowsyntax downloads"></a> <a href="https://crates.io/crates/yolowsyntax"><img src="https://img.shields.io/crates/v/yolowsyntax?style=flat-square&label=crates.io&color=0969da" alt="yolowsyntax on crates.io"></a>
+
+<a href="https://github.com/YOLOW92/yolowsyntax"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/yolowsyntax-dark.svg">
+  <img src="assets/yolowsyntax-light.svg" alt="yolowsyntax: From behind C to up to 5× ahead (vs C tree-sitter: 0.83–1.75× → 2.73–5.25×); Lossless outlines from the arena (extraction overhead 3.1–10.3× smaller); 32-byte nodes, 8-byte stack edges (total peak RSS −12.1% across 41 languages); Parse tables as data, not C (41 grammar tables: 9.23 → 4.51 MB); HTML tags resolved at compile time (html parse 16.8 → 3.9 ms (4.3×)); Every upstream corpus case passes (5,875 / 5,875 corpus cases · 41 languages)" width="100%">
+</picture></a>
+
+</td>
+<td width="50%" valign="top">
+
+**[yolowdoc](https://github.com/YOLOW92/yolowdoc)** · Office, ODF, EPUB, mail, SQLite → Markdown · no C dependencies<br>
+<a href="https://crates.io/crates/yolowdoc"><img src="https://img.shields.io/crates/d/yolowdoc?style=flat-square&label=downloads&color=bc4c00" alt="yolowdoc downloads"></a> <a href="https://crates.io/crates/yolowdoc"><img src="https://img.shields.io/crates/v/yolowdoc?style=flat-square&label=crates.io&color=0969da" alt="yolowdoc on crates.io"></a>
+
+<a href="https://github.com/YOLOW92/yolowdoc"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/yolowdoc-dark.svg">
+  <img src="assets/yolowdoc-light.svg" alt="yolowdoc: Zero C dependencies, 2.1–9.3× faster (ZIP, Inflate, CRC, SHA-256, XML, OLE, SQLite: mine); CSV cells that need no escaping (csv_10000r 2.094 → 0.695 ms (3.01×)); One output budget for every format (64 MB CSV returns in 37 ms under a 16 MiB budget); Skip the float round-trip (XLSX 4.57–5.26× vs 0.1.1); Sort before multi-buffer SHA-256 (docx with 40 images 2.720 → 0.425 ms (6.40×))" width="100%">
 </picture></a>
 
 </td>
 </tr>
 </table>
 
-### Other foundations
-
-- **[yolowdoc](https://github.com/YOLOW92/yolowdoc)** · Office, ODF, EPUB, email, SQLite and archives → Markdown.<br><a href="https://crates.io/crates/yolowdoc"><img src="https://img.shields.io/crates/d/yolowdoc?style=flat-square&label=downloads&color=bc4c00" alt="yolowdoc downloads"></a> <a href="https://crates.io/crates/yolowdoc"><img src="https://img.shields.io/crates/v/yolowdoc?style=flat-square&label=crates.io&color=0969da" alt="yolowdoc on crates.io"></a>
-- **[yolowsyntax](https://github.com/YOLOW92/yolowsyntax)** · safe Rust tree-sitter runtime; 5,875 / 5,875 upstream corpus cases across 41 languages in its recorded benchmark.<br><a href="https://crates.io/crates/yolowsyntax"><img src="https://img.shields.io/crates/d/yolowsyntax?style=flat-square&label=downloads&color=bc4c00" alt="yolowsyntax downloads"></a> <a href="https://crates.io/crates/yolowsyntax"><img src="https://img.shields.io/crates/v/yolowsyntax?style=flat-square&label=crates.io&color=0969da" alt="yolowsyntax on crates.io"></a>
-
-## The mathematics underneath
-
-Definitions, theorems and engineering models behind the implementations. The diagrams use small illustrative examples; the linked repositories are the source of implementation details and benchmark conditions.
-
-<details>
-<summary><b>PageSift · statistical decision-making and execution</b></summary>
-
-**1. Thompson sampling** — acquisition strategy learns from outcomes. A Bernoulli/Beta model is the standard illustrative form:
-
-```math
-\theta\sim\operatorname{Beta}(\alpha+s,\beta+f)
-```
-
-Thompson (1933); see the [architecture](https://github.com/YOLOW92/pagesift/blob/main/docs/architecture.md) for per-family rendering decisions.
-
-**2. Two-sided CUSUM** — unlike a Bayesian run-length posterior, the current detector accumulates deviations relative to the estimated segment mean:
-
-```math
-S_t^+=\max(0,S_{t-1}^++x_t-\mu-\Delta/2),\quad h=\frac{\sigma^2}{\Delta}\ln(1/\delta)
-```
-
-Page (1954), Hinkley (1971); [change detector](https://github.com/YOLOW92/pagesift/blob/main/crates/pagesift-stat/src/change.rs). Variance and mean are estimated online, so idealized false-alarm bounds are not universal guarantees.
-
-**3. Universal Scalability Law** — fit contention and coherence costs from observed concurrency and throughput:
-
-```math
-X(N)=\frac{\lambda N}{1+\sigma(N-1)+\kappa N(N-1)},\quad N^*=\sqrt{(1-\sigma)/\kappa}
-```
-
-Gunther (2007); [online regression and confidence bound](https://github.com/YOLOW92/pagesift/blob/main/crates/pagesift-stat/src/usl.rs). The finite optimum requires positive coherence cost and a valid fit.
-
-**4. Kaplan–Meier survival** — estimate survival with censored observations, rather than treating every unfinished operation as a failure:
-
-```math
-\widehat S(t)=\prod_{t_i\le t}(1-d_i/n_i)
-```
-
-Kaplan & Meier (1958); [survival statistics](https://github.com/YOLOW92/pagesift/blob/main/crates/pagesift-stat/src/survival.rs). The runtime also applies cgroup-aware admission and NUMA worker sizing; hardware limits are not learned probabilities.
-
-</details>
-
-<details>
-<summary><b>yolow64 · bit algebra, vector lookup and memory traffic</b></summary>
-
-**5. Radix-64 decomposition** — RFC 4648 maps a 24-bit word to four six-bit indices:
-
-```math
-i_k=(w\gg(18-6k))\mathbin{\&}63,\quad k=0,1,2,3
-```
-
-**6. Vector table lookup** — the AVX-512 VBMI encoder uses independent byte fields and alphabet permutations (VPMULTISHIFTQB and VPERMB). See [encoder](https://github.com/YOLOW92/yolow64/blob/main/src/avx512/encode.rs). A 48-byte group yields 64 symbols, not 64 input bytes.
-
-**7. Full-domain validation** — ASCII-to-index mapping must reject characters outside the selected alphabet, plus invalid trailing bits/padding. In vector terms the invalid mask is the union of invalid lane predicates. See [decoder and validation](https://github.com/YOLOW92/yolow64/blob/main/src/avx512/decode.rs). De Morgan's identity underlies AVX2 validation:
-
-```math
-\neg(A\lor B)=\neg A\land\neg B
-```
-
-**8. Memory traffic** — streaming/non-temporal stores can reduce write allocation and cache pollution for suitable buffers. The Roofline relation is a useful explanatory upper bound, not a claim that the codec implements Roofline:
-
-```math
-P\le\min(P_{\mathrm{peak}},B_{\mathrm{mem}}I)
-```
-
-Williams et al. (2009); [cross-architecture measurements](https://github.com/YOLOW92/yolow64/blob/main/benchmarks/cross-arch.md). Cache and ISA selection are workload-dependent.
-
-</details>
-
-<details>
-<summary><b>yolowzstd · information theory, integer allocation and optimal parsing</b></summary>
-
-**9. Shannon entropy and Huffman coding** — for a finite source and ordinary optimal binary prefix coding:
-
-```math
-H(X)=-\sum_i p_i\log_2p_i,\quad H(X)\le \bar\ell<H(X)+1
-```
-
-Shannon (1948), Huffman (1952). Length-limited format constraints may change the achievable optimum.
-
-**10. Kraft inequality** — feasible binary prefix lengths satisfy
-
-```math
-\sum_i 2^{-\ell_i}\le1
-```
-
-**11. Dual-symbol decoding** — the current code keeps an 11-bit single-symbol table (2048 × 2 B) and lazily builds a 12-bit pair table (4096 × 4 B). The profitability decision uses tree-derived pair probability; a pair fits if the total length is at most 12 bits:
-
-```math
-P(L_0+L_1\le12)=\sum_{a,b:\ell_a+\ell_b\le12}p_ap_b
-```
-
-The product form models independently drawn code prefixes, not measured adjacent-symbol correlations. Moffat & Turpin (1997); [Huffman tables and decode](https://github.com/YOLOW92/yolowzstd/blob/main/src/huff.rs). The 12-bit window does not raise RFC 8878's maximum individual code length of 11.
-
-**12. KL-guided integer quotas and MDL** — FSE frequencies are normalized into finite table slots; the implementation uses integer marginal allocation and a description-length precision criterion:
-
-```math
-D_{\mathrm{KL}}(p\Vert q)=\sum_i p_i\log_2(p_i/q_i),\quad \sum_i n_i=2^L
-```
-
-```math
-L^*=\arg\min_L\{L_{\mathrm{header}}(L)+L_{\mathrm{data}}(L)\}
-```
-
-Rissanen (1978), Duda (2013); [normalization and precision selection](https://github.com/YOLOW92/yolowzstd/blob/main/src/entropy.rs). Formulas express the objective, not an assertion that every heuristic approximation is exact.
-
-**13. SWAR tag filtering** — eight bytes are compared in a u64 with carry-safe arithmetic before candidate verification. Warren, *Hacker's Delight*; [row hash matcher](https://github.com/YOLOW92/yolowzstd/blob/main/src/row.rs).
-
-**14. Entropy-guided parsing** — the high-level parser uses Q3 fixed-point costs, BT4 match search and bounded chunked dynamic programming. A generic path objective is
-
-```math
-D(j)=\min_{i\to j}\{D(i)+c(i,j)\}
-```
-
-[online entropy model](https://github.com/YOLOW92/yolowzstd/blob/main/src/opt/stats.rs); [encoder source](https://github.com/YOLOW92/yolowzstd/tree/main/src/opt). This optimizes estimated costs within the bounded search, not every possible parse globally.
-
-</details>
-
-<details>
-<summary><b>yolowhtml · calibrated probabilities and structured prediction</b></summary>
-
-**15. Oblivious trees** — five independent threshold tests form a five-bit leaf index. The fallback ensemble has 125 depth-five trees and an 86-feature representation:
-
-```math
-j=\sum_{k=0}^{4}2^{4-k}\mathbf1[x_{f_k}\ge t_k],\quad z=b+\sum_{m=1}^{125}v_{m,j_m}
-```
-
-Prokhorenkova et al., CatBoost (2018); the actual implementation accumulates quantized leaf values and rescales them.
-
-**16. Temperature calibration** — a scaled logit yields the posterior:
-
-```math
-p=\sigma(z/T)=\frac1{1+e^{-z/T}}
-```
-
-Guo et al. (2017), calibration as theoretical background; [prediction implementation](https://github.com/YOLOW92/yolowhtml/blob/main/crates/yolowhtml/src/content_model/decode.rs).
-
-**17. Expected F1 optimization** — sort calibrated scores and choose a word-weighted prefix; for the implementation's recall scaling factor s:
-
-```math
-F(S)=\frac{2\sum_{i\in S}w_ip_i}{\sum_{i\in S}w_i+s\sum_j w_jp_j},\quad \tau^*=\tfrac12\max_S F(S)
-```
-
-Lipton, Elkan & Naryanaswamy (2014); calibration and objective assumptions matter.
-
-**18. DOM-LCA Viterbi** — optimize a two-state chain with unary logit scores and a distance-dependent switching penalty:
-
-```math
-u_i=\operatorname{logit}(p_i)-\operatorname{logit}(\tau),\quad c_i=\lambda_0+\frac{\lambda_1}{1+d_{\mathrm{LCA}}}
-```
-
-```math
-V_i(y)=yu_i+\max_{z\in\{0,1\}}[V_{i-1}(z)-c_i\mathbf1(z\ne y)]
-```
-
-Vogels, Ganea & Eickhoff, Web2Text (2018); [threshold and Viterbi](https://github.com/YOLOW92/yolowhtml/blob/main/crates/yolowhtml/src/content_model/decode.rs). It is a fallback path, not a claim that all HTML uses the learned model.
-
-**19. Character-class entropy and locality** — features describe the distribution of character classes; compact tree weights (~11 KiB) and the 128-wide feature buffer are intended to keep inference L1-friendly. See [feature extraction](https://github.com/YOLOW92/yolowhtml/blob/main/crates/yolowhtml/src/content_model/features.rs) and [cache-friendly tree evaluation](https://github.com/YOLOW92/yolowhtml/blob/main/crates/yolowhtml/src/content_model/decode.rs).
-
-</details>
-
-<details>
-<summary><b>yolowpdf · affine geometry, layout and recognition</b></summary>
-
-**20. Text rendering matrix** — ISO 32000-2 §9.4.4 maps text space through text and page transforms:
-
-```math
-T_{rm}=\begin{bmatrix}T_{fs}T_h&0&0\\0&T_{fs}&0\\0&T_{rise}&1\end{bmatrix}T_m\,CTM
-```
-
-**21. Recursive X-Y cut** — whitespace gutters and spanning rows partition a page into reading regions; this is geometry rather than natural-language inference. Nagy, Seth & Viswanathan (1992); [recursive layout segmentation](https://github.com/YOLOW92/yolowpdf/blob/main/crates/yolowpdf/src/layout/columns.rs).
-
-**22. Two-dimensional mathematical structure** — geometric clustering of glyph rows and column gaps, plus delimiter matching, reconstructs matrices and cases; [matrix reconstruction](https://github.com/YOLOW92/yolowpdf/blob/main/crates/yolowpdf/src/math/matrix.rs). The PDF reader also supports HMM text/math segmentation.
-
-**23. CTC sequence recognition** — connectionist temporal classification marginalizes paths that collapse to the target string:
-
-```math
-P(y\mid x)=\sum_{\pi:\mathcal B(\pi)=y}\prod_t P(\pi_t\mid x)
-```
-
-Graves et al. (2006); the [OCR model descriptions](https://github.com/YOLOW92/yolowpdf#open-source-models-yolowocr-suite-v2--v3) document CTC recognition. The equation is the underlying training criterion, not a claim of exact posterior decoding at inference.
-
-**24. Model and compute routing** — BF16 weights, optional NVIDIA CUDA execution and CPU fallback let the caller choose a speed/quality tradeoff. v0.2.1 uses v2 detection with the completed v3 recognizers in Accurate mode; incomplete v3 detection/layout/formula weights are previews, not defaults. [model registry](https://github.com/YOLOW92/yolowpdf/blob/main/crates/yolowpdf-ocr/src/models.rs) · [v3 weights](https://huggingface.co/YOLOW92/yolowocr-v3).
-
-</details>
-
-## Try it — parse a page from this profile
-
-[**Open an issue with a URL →**](https://github.com/YOLOW92/YOLOW92/issues/new?template=try-pagesift.yml)
-A GitHub Action runs **pagesift** on it and replies with the Markdown, usually within a minute.
-
-Public `http(s)` pages only (private and loopback addresses are refused by pagesift's SSRF guard),
-`robots.txt` is respected, three tries per account per day, and the reply shows the first 6,000 characters.
-
 ## Elsewhere
 
-[**AiSeek**](https://aiseek.dev) — an evidence-graph product I design, build and run on my own
-([showcase](https://github.com/YOLOW92/aiseek-showcase)).
+[**AiSeek**](https://aiseek.dev) — an evidence-graph product I design, build and run on my own ([showcase](https://github.com/YOLOW92/aiseek-showcase)).
 
-<sub>Benchmarks are self-reported measurements from the linked repositories, not independent results. Animation assets are generated locally with <code>node scripts/render_svgs.mjs</code> (content in <code>scripts/yolow_specs.mjs</code>); no runtime JavaScript. Diagrams use small illustrative examples. Reduced-motion users see the first chapter of each card.</sub>
+## Contact
+
+Based in Tokyo. Open to full-time roles in Japan or remote work worldwide.
+
+[wyc610721@gmail.com](mailto:wyc610721@gmail.com) · [LinkedIn](https://www.linkedin.com/in/yolow92)
+
+東京在住です。日本での正社員、またはリモートの開発ポジションを探しています。
+
+<sub>Numbers are self-reported measurements from the linked repositories; each card states the conditions. Cards are generated with <code>bun scripts/render_svgs.mjs</code> (or Node.js) from <code>scripts/specs.mjs</code>; no runtime JavaScript. Reduced-motion users see the first chapter of each card.</sub>
